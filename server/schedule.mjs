@@ -223,7 +223,7 @@ export function calendar(b, updated = Date.now()) {
   const rows = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//SlotHarbor//Local appointment reference//EN",
+    "PRODID:-//Open Hours//Local appointment reference//EN",
     "CALSCALE:GREGORIAN",
     "BEGIN:VEVENT",
     "UID:" + b.id + "@slotharbor.invalid",

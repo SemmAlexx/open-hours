@@ -39,3 +39,9 @@ Calendar, details form, guide and authenticated studio views had no page overflo
 - [x] No private access code, bearer management link or raw MIME token is published in captures.
 
 P3: long slot lists scroll inside the time column. This preserves every actual available start time instead of clipping the schedule to the illustrative subset.
+
+## 1.2 name and current captures
+
+The user delegated a new product name: Open Hours. The original selected reference retains its historical wordmark. Current 1.2 full and focused paired comparisons were reviewed with the real application; the working composition is retained. New screenshots were recaptured after the real build and backend restart. Canonical repository links use the new name; compatibility identifiers and private state remain stable. The current 390-pixel view passed without document overflow. No new P0/P1/P2 visual issue was introduced by the name change.
+
+Repeated the real booking, rescheduling and cancellation flow with synthetic Jamie Example. All three new notifications were accepted by the separate SMTP inbox with Open Hours subjects. The studio capture retains those three current messages and three older SlotHarbor messages as immutable historical evidence; their subjects are not rewritten. No raw MIME or capability link is published. All 18 domain checks passed again.

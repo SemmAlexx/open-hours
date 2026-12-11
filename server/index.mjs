@@ -204,7 +204,7 @@ try {
   mailer = new Mailer(store);
   ready = true;
   console.log(
-    "SlotHarbor ready on " +
+    "Open Hours ready on " +
       origin +
       ". Private studio access is in the ignored workspace staff-access.txt.",
   );

@@ -1,6 +1,6 @@
-# SlotHarbor
+# Open Hours
 
-**Local product release 1.1** · [Watch the real product](https://semmalexx.github.io/slotharbor/) · [Download release](https://github.com/SemmAlexx/slotharbor/releases/tag/v1.1.0) · [User guide](docs/USER_GUIDE.md) · [Released scope](docs/RELEASE_SCOPE.md)
+**Local product release 1.2** · [Watch the real product](https://semmalexx.github.io/open-hours/) · [Download release](https://github.com/SemmAlexx/open-hours/releases/tag/v1.2.0) · [User guide](docs/USER_GUIDE.md) · [Released scope](docs/RELEASE_SCOPE.md)
 
 The public walkthrough contains current 1.1 application captures and a separately labelled historical 1.0 recording. Install the full application on your own machine with the prerequisite check, installer and launcher in the user guide.
 
@@ -11,7 +11,7 @@ inspect available times in your zone, confirm a reservation and manage it throug
 a private link. A separate actual SMTP process captures confirmation, reschedule
 and cancellation messages for inspection.
 
-![Actual SlotHarbor booking page with server-generated availability](docs/images/booking.png)
+![Actual Open Hours booking page with server-generated availability](docs/images/booking.png)
 
 **Local reference studio, synthetic guests and local SMTP only.** This is newly
 built portfolio work, not a past client engagement. No real appointment, payment,

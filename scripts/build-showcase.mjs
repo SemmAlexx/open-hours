@@ -37,9 +37,9 @@ const values = {
   SUMMARY: e(c.summary),
   STACK: e(c.stack),
   BOUNDARY: e(c.boundary),
-  REPO: "https://github.com/SemmAlexx/" + c.slug,
+  REPO: "https://github.com/SemmAlexx/" + (c.repositorySlug ?? c.slug),
   RELEASE:
-    "https://github.com/SemmAlexx/" + c.slug + "/releases/tag/v" + c.version,
+    "https://github.com/SemmAlexx/" + (c.repositorySlug ?? c.slug) + "/releases/tag/v" + c.version,
   VIDEO: media(c.video),
   LOCAL_URL: e(c.localUrl),
 };

@@ -38,7 +38,7 @@ export class Mailer {
         from: "Reference Studio <studio@slotharbor.invalid>",
         to: b.email,
         messageId: "<" + job.id + "@slotharbor.invalid>",
-        subject: "SlotHarbor · " + job.kind + " · " + name,
+        subject: "Open Hours · " + job.kind + " · " + name,
         text: [
           "Local demonstration email. Captured only by the bundled SMTP inbox.",
           name + " — " + job.kind,

@@ -1,6 +1,6 @@
 {
   "slug": "slotharbor",
-  "name": "SlotHarbor",
+  "name": "Open Hours",
   "tagline": "Make time for a good conversation.",
   "summary": "A local appointment booking studio with server-generated slots, atomic reservations, private management links and real captured SMTP messages.",
   "stack": "React \u00b7 TypeScript \u00b7 Node.js \u00b7 SQLite \u00b7 SMTP",
@@ -46,6 +46,8 @@
   "boundary": "Synthetic studio; SMTP stays in a local capture process. No real appointment, external mail, payments, video meetings or calendar-provider sync. Calendar files are snapshots.",
   "state": "After stopping the stack, keep .artifacts/runtime together with its generated keys and local SQLite data. Booking management links and captured messages are private.",
   "access": "The generated studio access code is in .artifacts/runtime/staff-access.txt. Guest management links are bearer capabilities; keep them private.",
-  "version": "1.1.0",
-  "videoHistoricalVersion": "1.0.0"
+  "version": "1.2.0",
+  "videoHistoricalVersion": "1.0.0",
+  "previousName": "SlotHarbor",
+  "repositorySlug": "open-hours"
 }

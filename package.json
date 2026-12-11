@@ -1,13 +1,13 @@
 {
-  "name": "slotharbor",
-  "version": "1.1.0",
+  "name": "open-hours",
+  "version": "1.2.0",
   "private": true,
   "type": "module",
   "license": "MIT",
   "description": "Appointment booking reference with timezone-safe slots, atomic reservations and actual local SMTP evidence",
   "repository": {
     "type": "git",
-    "url": "https://github.com/SemmAlexx/slotharbor.git"
+    "url": "https://github.com/SemmAlexx/open-hours.git"
   },
   "scripts": {
     "check": "tsc --noEmit",

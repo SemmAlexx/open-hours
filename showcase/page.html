@@ -8,7 +8,7 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
     />
-    <title>SlotHarbor {{VERSION}} · The studio calendar</title>
+    <title>Open Hours {{VERSION}} · The studio calendar</title>
     <link rel="stylesheet" href="style.css" />
     <script src="site.js" defer></script>
   </head>
@@ -17,7 +17,7 @@
       Original portfolio product · Synthetic studio · Local SMTP
     </div>
     <header>
-      <a class="brand" href="#top">SlotHarbor</a>
+      <a class="brand" href="#top">Open Hours</a>
       <nav aria-label="Product">
         <a href="#calendar">Choose a time</a><a href="#plans">Plans change</a
         ><a href="#run">Run locally</a><a href="{{REPO}}">Source ↗</a>
@@ -42,10 +42,10 @@
         </div>
         <img
           src="{{SCREEN_0}}"
-          alt="Actual SlotHarbor studio calendar: session choices, March 2027 availability and selected New York time"
+          alt="Actual Open Hours studio calendar: session choices, March 2027 availability and selected New York time"
         />
         <p class="caption">
-          Actual 1.1 application capture · Fixed synthetic test clock is shown
+          Actual 1.2 application capture · Fixed synthetic test clock is shown
           in the interface
         </p>
       </section>
@@ -106,7 +106,7 @@
             studio access code remain private.
           </p>
           <p>
-            A cancelled appointment stays in the history. Local mail delivery is
+            The current capture retains three Open Hours notifications for Jamie Example and three older SlotHarbor notifications for Taylor Example. Those historical subjects are preserved. A cancelled appointment stays in the history. Local mail delivery is
             independent of the reservation state and can retry after a failure.
           </p>
           <a href="{{REPO}}/blob/main/docs/ACCEPTANCE.md"
@@ -123,7 +123,7 @@
         <summary>Open the actual mobile calendar capture</summary>
         <img
           src="{{SCREEN_4}}"
-          alt="Actual SlotHarbor session, calendar and time selection stacked for a narrow phone screen"
+          alt="Actual Open Hours session, calendar and time selection stacked for a narrow phone screen"
           loading="lazy"
         />
       </details>
@@ -152,12 +152,12 @@ node scripts/product.mjs start</code></pre>
         <summary>Earlier workflow video · version 1.0 interface</summary>
         <p>
           The video records the real earlier interface. Current calendar and
-          receipt captures above show version 1.1.
+          receipt captures above show version 1.2.
         </p>
         <video
           controls
           preload="none"
-          aria-label="Historical SlotHarbor 1.0 workflow"
+          aria-label="Historical Open Hours 1.0 workflow"
         >
           <source src="{{VIDEO}}" type="video/webm" />
         </video>
@@ -173,7 +173,7 @@ node scripts/product.mjs start</code></pre>
       </section>
     </main>
     <footer>
-      <a class="brand" href="#top">SlotHarbor</a
+      <a class="brand" href="#top">Open Hours</a
       ><span>Studio Calendar {{VERSION}}</span
       ><a href="{{REPO}}/blob/main/LICENSE">MIT application license</a
       ><a href="{{REPO}}/blob/main/THIRD_PARTY_NOTICES.md">Attribution</a

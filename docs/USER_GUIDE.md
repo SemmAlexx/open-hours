@@ -1,4 +1,4 @@
-# SlotHarbor 1.0 — user guide
+# Open Hours 1.0 — user guide
 
 A local appointment booking studio with server-generated slots, atomic reservations, private management links and real captured SMTP messages.
 

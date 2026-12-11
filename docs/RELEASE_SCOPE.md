@@ -1,4 +1,4 @@
-# SlotHarbor 1.0 — released scope
+# Open Hours 1.0 — released scope
 
 ## Delivered product
 

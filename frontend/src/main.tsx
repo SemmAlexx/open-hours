@@ -628,7 +628,7 @@ function App() {
       </div>
       <header>
         <a className="brand" href="/">
-          SlotHarbor
+          Open Hours
         </a>
         <nav aria-label="Main navigation">
           <button
@@ -1095,11 +1095,11 @@ function App() {
       </main>
       <footer>
         <a className="brand" href="/">
-          SlotHarbor
+          Open Hours
         </a>
         <p>A clear time. A thoughtful conversation.</p>
         <a
-          href="https://github.com/SemmAlexx/slotharbor"
+          href="https://github.com/SemmAlexx/open-hours"
           target="_blank"
           rel="noreferrer"
         >
