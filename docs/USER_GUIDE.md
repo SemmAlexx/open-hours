@@ -44,3 +44,9 @@ This is an original self-initiated product developed with AI assistance. Public 
 [18 native/domain checks and 17 browser/HTTP scenarios](ACCEPTANCE.md) are described with their actual conditions and limits. The public release walkthrough presents actual captures and a real local recording. It is separate from the locally installed application.
 
 Read [release scope](RELEASE_SCOPE.md), [architecture](ARCHITECTURE.md), the root README and SECURITY.md before adapting the product to other environments. Application code and original synthetic examples use MIT; third-party packages keep their upstream licenses and notices.
+
+## Current 1.2 release
+
+**Open Hours 1.2.0** uses a distinct working interface: Studio calendar: session summary, real date availability, explicit time zone and booking lifecycle. Current captures come from the actual local application. [Paired design QA](../design-qa.md) and [implementation CI](https://github.com/SemmAlexx/open-hours/actions/runs/48831608753) record the observations; the original verification below remains historical evidence. The retained 1.0 video shows the earlier name/interface.
+
+18 domain/contract checks and 18 browser scenarios passed on the implementation commit. Synthetic studio; SMTP stays in a local capture process. No real appointment, external mail, payments, video meetings or calendar-provider sync. Calendar files are snapshots.

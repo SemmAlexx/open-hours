@@ -1,5 +1,10 @@
 # Open Hours
 
+**Current release: [Open Hours 1.2.0](https://github.com/SemmAlexx/open-hours/releases/tag/v1.2.0).** Studio calendar: session summary, real date availability, explicit time zone and booking lifecycle. [Current product captures](https://semmalexx.github.io/open-hours/) · [Design checks](design-qa.md) · [Name and compatibility](docs/NAME_CHANGE.md).
+
+The full application runs locally. Public pages contain actual captures and a clearly labelled historical 1.0 recording. Synthetic studio; SMTP stays in a local capture process. No real appointment, external mail, payments, video meetings or calendar-provider sync. Calendar files are snapshots.
+
+
 **Local product release 1.2** · [Watch the real product](https://semmalexx.github.io/open-hours/) · [Download release](https://github.com/SemmAlexx/open-hours/releases/tag/v1.2.0) · [User guide](docs/USER_GUIDE.md) · [Released scope](docs/RELEASE_SCOPE.md)
 
 The public walkthrough contains current 1.1 application captures and a separately labelled historical 1.0 recording. Install the full application on your own machine with the prerequisite check, installer and launcher in the user guide.

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.0 — 2026-12-11
+
+- Rename SlotHarbor to Open Hours; preserve runtime compatibility and repository history.
+- Studio calendar: session summary, real date availability, explicit time zone and booking lifecycle.
+- Publish current real captures, paired visual checks and a distinct public presentation.
+- Record full implementation checks and retain original release evidence; label the older video.
+
 ## 1.0.0 — 2026-12-11
 
 - Release the documented complete local workflow with its original backend and explicit boundaries.

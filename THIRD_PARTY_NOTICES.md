@@ -34,3 +34,7 @@ fonts, stock media, fabricated customer reviews or unlicensed brand assets are u
 Public recordings show the actual reference with synthetic names and addresses.
 
 Calendar and booking controls use the MIT-licensed [Phosphor React icons](https://github.com/phosphor-icons/react), installed as pinned packages rather than vendored artwork.
+
+## Current 1.2 presentation
+
+Current product screenshots are actual captures of original synthetic local workflows. Generated images under docs/design are labelled visual targets and are not product screenshots or browser evidence. System fonts are not redistributed. The only added locked package relative to the previous main release is Phosphor React 2.1.10 (MIT); other package versions remain unchanged. Original dependency licenses and notices remain applicable.

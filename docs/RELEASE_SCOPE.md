@@ -26,3 +26,9 @@ The verification record documents 18 native/domain checks and 17 browser/HTTP sc
 Synthetic studio; SMTP stays in a local capture process. No real appointment, external mail, payments, video meetings or calendar-provider sync. Calendar files are snapshots.
 
 Original self-initiated portfolio work developed with AI assistance. All public example data is synthetic; customer contracts, revenue and external deployment are not fabricated.
+
+## Current 1.2 release
+
+**Open Hours 1.2.0** uses a distinct working interface: Studio calendar: session summary, real date availability, explicit time zone and booking lifecycle. Current captures come from the actual local application. [Paired design QA](../design-qa.md) and [implementation CI](https://github.com/SemmAlexx/open-hours/actions/runs/48831608753) record the observations; the original verification below remains historical evidence. The retained 1.0 video shows the earlier name/interface.
+
+18 domain/contract checks and 18 browser scenarios passed on the implementation commit. Synthetic studio; SMTP stays in a local capture process. No real appointment, external mail, payments, video meetings or calendar-provider sync. Calendar files are snapshots.

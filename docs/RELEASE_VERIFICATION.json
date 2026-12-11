@@ -1,42 +1,33 @@
 {
-  "release": "1.0.0",
+  "release": "1.2.0",
   "checked": "2026-12-11",
-  "platform": "macOS Apple Silicon",
-  "scope": "Original complete local workflow; public site is a recorded product walkthrough, not a hosted backend.",
-  "lockedInstallAndProductionBuild": true,
-  "prerequisiteCheck": true,
-  "checks": [
+  "product": "Open Hours",
+  "previousName": "SlotHarbor",
+  "repositorySlug": "open-hours",
+  "concept": "Studio calendar: session summary, real date availability, explicit time zone and booking lifecycle",
+  "implementationCommit": "ce908515ac3a80d5a2bb27ff744b5a244d9db854",
+  "implementationCiRun": "https://github.com/SemmAlexx/slotharbor/actions/runs/48831608753",
+  "ciConclusion": "success",
+  "domainOrContractChecksPassed": 18,
+  "browserScenariosPassed": 18,
+  "additionalNativeIntegrationChecksPassed": 0,
+  "nativeProductionBuildPassed": true,
+  "nativeInAppBrowserFlowsPassed": true,
+  "designQa": "passed",
+  "pairedVisualEvidence": "../design-qa.md",
+  "dependencyChangesComparedWithPreviousMain": [
     {
-      "check": "backend",
-      "exitCode": 0,
-      "summary": [
-        "\u2139 tests 18",
-        "\u2139 pass 18",
-        "\u2139 fail 0",
-        "\u2139 skipped 0"
-      ]
-    },
-    {
-      "check": "browser",
-      "exitCode": 0,
-      "summary": [
-        "17 passed (22.3s)"
-      ]
-    },
-    {
-      "check": "npm-audit",
-      "exitCode": 0,
-      "summary": []
-    },
-    {
-      "check": "showcase-build",
-      "exitCode": 0,
-      "summary": []
+      "package": "node_modules/@phosphor-icons/react",
+      "before": null,
+      "after": "2.1.10",
+      "license": "MIT"
     }
   ],
-  "thirdPartyDependencyLocksUnchanged": [
-    "package-lock.json"
-  ],
-  "originalSyntheticPublicExamples": true,
-  "modelEvaluationRetained": null
+  "privateStateExcluded": true,
+  "originalSyntheticExamples": true,
+  "publicCaptures": "Current 1.2 application; real retained state",
+  "video": "Historical 1.0 recording, explicitly labelled with previous interface/name",
+  "previousReleaseRecord": "evidence/release-1.0.0-verification.json",
+  "scope": "Synthetic studio; SMTP stays in a local capture process. No real appointment, external mail, payments, video meetings or calendar-provider sync. Calendar files are snapshots.",
+  "finalPublicationGate": "Exact final source CI, source/history secret scan, license/privacy/large-file review, source/archive equality, release download hashes and every live public file are required before completion."
 }
