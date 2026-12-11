@@ -1,0 +1,39 @@
+{
+  "name": "slotharbor",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Appointment booking reference with timezone-safe slots, atomic reservations and actual local SMTP evidence",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SemmAlexx/slotharbor.git"
+  },
+  "scripts": {
+    "check": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "start": "node scripts/stack.mjs",
+    "test": "node --test test/*.test.mjs",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@js-temporal/polyfill": "0.5.1",
+    "nodemailer": "10.6.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "smtp-server": "3.21.11"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.64.1",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "typescript": "5.9.3",
+    "vite": "8.4.2",
+    "ical.js": "2.2.1"
+  },
+  "engines": {
+    "node": ">=26.7.0",
+    "npm": ">=11"
+  }
+}

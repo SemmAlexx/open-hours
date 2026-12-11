@@ -1,0 +1,68 @@
+{
+  "scope": "Actual local SMTP acceptance only. Synthetic contact; capability and cookie values excluded.",
+  "booking": {
+    "id": "84a96a1d-8455-4a5c-8ad2-1f8a0c1559ef",
+    "status": "cancelled",
+    "version": 3,
+    "start": 1803924000000,
+    "end": 1803925800000
+  },
+  "history": [
+    {
+      "kind": "confirmed",
+      "version": 1,
+      "detail": {
+        "start": 1803909600000,
+        "end": 1803911400000
+      },
+      "created": 1803902400000
+    },
+    {
+      "kind": "rescheduled",
+      "version": 2,
+      "detail": {
+        "previousStart": 1803909600000,
+        "start": 1803924000000
+      },
+      "created": 1803902400000
+    },
+    {
+      "kind": "cancelled",
+      "version": 3,
+      "detail": {
+        "previousStart": 1803924000000,
+        "start": 1803924000000
+      },
+      "created": 1803902400000
+    }
+  ],
+  "notifications": [
+    {
+      "id": "84a96a1d-8455-4a5c-8ad2-1f8a0c1559ef.1",
+      "booking": "84a96a1d-8455-4a5c-8ad2-1f8a0c1559ef",
+      "version": 1,
+      "kind": "confirmed",
+      "status": "accepted",
+      "attempts": 1,
+      "response": "250 Captured by the local test inbox"
+    },
+    {
+      "id": "84a96a1d-8455-4a5c-8ad2-1f8a0c1559ef.2",
+      "booking": "84a96a1d-8455-4a5c-8ad2-1f8a0c1559ef",
+      "version": 2,
+      "kind": "rescheduled",
+      "status": "accepted",
+      "attempts": 1,
+      "response": "250 Captured by the local test inbox"
+    },
+    {
+      "id": "84a96a1d-8455-4a5c-8ad2-1f8a0c1559ef.3",
+      "booking": "84a96a1d-8455-4a5c-8ad2-1f8a0c1559ef",
+      "version": 3,
+      "kind": "cancelled",
+      "status": "accepted",
+      "attempts": 1,
+      "response": "250 Captured by the local test inbox"
+    }
+  ]
+}
