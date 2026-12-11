@@ -1,0 +1,50 @@
+{
+  "slug": "slotharbor",
+  "name": "SlotHarbor",
+  "tagline": "Make time for a good conversation.",
+  "summary": "A local appointment booking studio with server-generated slots, atomic reservations, private management links and real captured SMTP messages.",
+  "stack": "React \u00b7 TypeScript \u00b7 Node.js \u00b7 SQLite \u00b7 SMTP",
+  "localUrl": "http://127.0.0.1:8801",
+  "postgres": false,
+  "python": false,
+  "pythonApp": false,
+  "start": [
+    "scripts/stack.mjs"
+  ],
+  "screens": [
+    [
+      "docs/images/booking.png",
+      "Choose a time"
+    ],
+    [
+      "docs/images/confirmed.png",
+      "Confirmed booking"
+    ],
+    [
+      "docs/images/rescheduled.png",
+      "Reschedule"
+    ],
+    [
+      "docs/images/studio-desk.png",
+      "Studio desk"
+    ],
+    [
+      "docs/images/mobile.png",
+      "Mobile"
+    ]
+  ],
+  "video": "docs/walkthrough.webm",
+  "guide": "docs/HANDOVER.md",
+  "verification": "docs/ACCEPTANCE.md",
+  "checks": "18 native/domain checks and 17 browser/HTTP scenarios",
+  "flow": [
+    "Choose a session, IANA display zone and an available server-generated time.",
+    "Reserve using synthetic contact details and inspect the actual local email receipt.",
+    "Download the calendar snapshot or reschedule through the private management link.",
+    "Confirm cancellation and inspect the studio ledger and captured message history."
+  ],
+  "boundary": "Synthetic studio; SMTP stays in a local capture process. No real appointment, external mail, payments, video meetings or calendar-provider sync. Calendar files are snapshots.",
+  "state": "After stopping the stack, keep .artifacts/runtime together with its generated keys and local SQLite data. Booking management links and captured messages are private.",
+  "access": "The generated studio access code is in .artifacts/runtime/staff-access.txt. Guest management links are bearer capabilities; keep them private.",
+  "version": "1.0.0"
+}

@@ -1,6 +1,6 @@
 {
   "name": "slotharbor",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -14,7 +14,9 @@
     "build": "tsc --noEmit && vite build",
     "start": "node scripts/stack.mjs",
     "test": "node --test test/*.test.mjs",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "product": "node scripts/product.mjs",
+    "showcase": "node scripts/build-showcase.mjs"
   },
   "dependencies": {
     "@js-temporal/polyfill": "0.5.1",
