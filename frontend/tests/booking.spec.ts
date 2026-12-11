@@ -45,7 +45,7 @@ test("studio offers server-generated sessions, studio dates and available instan
 }) => {
   await page.goto("/");
   await expect(
-    page.getByRole("heading", { name: "Find a time that feels right." }),
+    page.getByRole("heading", { name: "Session summary" }),
   ).toBeVisible();
   const a = await available(request);
   expect(a.days.find((d: any) => d.slots.length).slots[0].start).toBe(
@@ -59,6 +59,40 @@ test("studio offers server-generated sessions, studio dates and available instan
     path: ".artifacts/screenshots/booking.png",
     fullPage: true,
   });
+});
+test("calendar dates follow real availability and clear a prior time selection", async ({
+  page,
+  request,
+}) => {
+  const data = await available(request);
+  const next = data.days.find(
+    (d: any) => d.date !== "2027-03-01" && d.slots.length,
+  );
+  await page.goto("/");
+  await page.getByRole("button", { name: "Book 9:00 AM", exact: true }).click();
+  const name = new Intl.DateTimeFormat("en-US", {
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(next.date + "T12:00:00Z"));
+  await page
+    .getByRole("button", { name: "Choose date " + name, exact: true })
+    .click();
+  await expect(page.getByLabel("Studio date", { exact: true })).toHaveValue(
+    next.date,
+  );
+  await expect(page.locator(".slots button.selected")).toHaveCount(0);
+  await expect(
+    page.getByRole("button", { name: "Continue to your details", exact: true }),
+  ).toBeDisabled();
+  await expect(
+    page.getByRole("button", {
+      name: "Choose date Sat, Mar 6, 2027",
+      exact: true,
+    }),
+  ).toBeDisabled();
 });
 test("changing display zone preserves the selected instant and shows local dates", async ({
   page,
@@ -426,7 +460,7 @@ for (const width of [1440, 768, 390, 320])
       await page.setViewportSize({ width, height: 950 });
       await page.goto("/");
       await expect(
-        page.getByRole("heading", { name: "Find a time that feels right." }),
+        page.getByRole("heading", { name: "Session summary" }),
       ).toBeVisible();
       expect(
         await page.evaluate(
@@ -484,9 +518,7 @@ test("record an actual booking, change, cancellation and local inbox walkthrough
   const page = await context.newPage();
   try {
     await page.goto("/");
-    await page
-      .getByRole("heading", { name: "Find a time that feels right." })
-      .waitFor();
+    await page.getByRole("heading", { name: "Session summary" }).waitFor();
     await page.waitForTimeout(2000);
     await page
       .getByRole("button", { name: "Project review", exact: false })

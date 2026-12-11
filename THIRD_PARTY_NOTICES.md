@@ -10,6 +10,7 @@ as independently implemented here.
 | Nodemailer            | 10.6.6  | MIT-0      | Actual loopback SMTP sender                        |
 | smtp-server           | 3.21.11 | MIT-0      | Separate local SMTP capture process                |
 | React / React DOM     | 19.3.1  | MIT        | Browser interface                                  |
+| @phosphor-icons/react | 2.1.10 | MIT | Calendar and booking controls |
 | Vite                  | 8.4.2   | MIT        | Build                                              |
 | TypeScript            | 5.9.3   | Apache-2.0 | Type checks                                        |
 | Playwright            | 1.64.1  | Apache-2.0 | Chromium verification / actual recording           |
@@ -31,3 +32,5 @@ Upstream: [Temporal](https://github.com/js-temporal/temporal-polyfill),
 The interface uses system fonts, CSS, text and original geometric marks. No paid
 fonts, stock media, fabricated customer reviews or unlicensed brand assets are used.
 Public recordings show the actual reference with synthetic names and addresses.
+
+Calendar and booking controls use the MIT-licensed [Phosphor React icons](https://github.com/phosphor-icons/react), installed as pinned packages rather than vendored artwork.

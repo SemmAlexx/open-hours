@@ -1,8 +1,8 @@
 # SlotHarbor
 
-**Local product release 1.0** · [Watch the real product](https://semmalexx.github.io/slotharbor/) · [Download release](https://github.com/SemmAlexx/slotharbor/releases/tag/v1.0.0) · [User guide](docs/USER_GUIDE.md) · [Released scope](docs/RELEASE_SCOPE.md)
+**Local product release 1.1** · [Watch the real product](https://semmalexx.github.io/slotharbor/) · [Download release](https://github.com/SemmAlexx/slotharbor/releases/tag/v1.1.0) · [User guide](docs/USER_GUIDE.md) · [Released scope](docs/RELEASE_SCOPE.md)
 
-The public walkthrough contains actual screens and a real local recording. Install the full application on your own machine with the prerequisite check, installer and launcher in the user guide.
+The public walkthrough contains current 1.1 application captures and a separately labelled historical 1.0 recording. Install the full application on your own machine with the prerequisite check, installer and launcher in the user guide.
 
 ### Make time for a good conversation.
 
@@ -20,6 +20,10 @@ provided.
 
 [Watch the actual browser walkthrough](docs/walkthrough.webm) ·
 [Acceptance evidence](docs/ACCEPTANCE.md) · [Handover guide](docs/HANDOVER.md)
+
+## Studio Calendar · 1.1
+
+Session, studio date and available starts now sit in one calendar workspace. The calendar enables only dates returned by real backend availability. Selecting another date clears the old time; an accessible Studio date select remains available. Other IANA zones show their local dates beneath times. Booking, private management, rescheduling, cancellation, calendar export and local SMTP evidence retain the original backend behavior. [Paired design QA](design-qa.md).
 
 ## What works
 

@@ -1,5 +1,16 @@
 import React, { useEffect, useState, useRef } from "react";
 import { createRoot } from "react-dom/client";
+import {
+  CaretLeftIcon,
+  CaretRightIcon,
+  RadioButtonIcon,
+  CircleIcon,
+  ArrowRightIcon,
+  CheckCircleIcon,
+  XCircleIcon,
+  ClockIcon,
+  EnvelopeSimpleIcon,
+} from "@phosphor-icons/react";
 import "./style.css";
 type Service = {
   id: string;
@@ -81,6 +92,7 @@ function App() {
     [serviceId, setService] = useState("intro"),
     [days, setDays] = useState<Day[]>([]),
     [date, setDate] = useState(""),
+    [calendarMonth, setCalendarMonth] = useState(""),
     [slot, setSlot] = useState<Slot | null>(null),
     [zone, setZone] = useState("America/New_York"),
     [step, setStep] = useState(1),
@@ -261,8 +273,33 @@ function App() {
       setBusy(false);
     }
   }
+  const visibleMonth =
+    calendarMonth || date.slice(0, 7) || days[0]?.date.slice(0, 7) || "";
+  const monthKeys = [...new Set(days.map((d) => d.date.slice(0, 7)))].sort();
+  const monthPosition = monthKeys.indexOf(visibleMonth);
+  const [calendarYear, calendarIndex] = visibleMonth.split("-").map(Number);
+  const calendarStart = visibleMonth
+    ? new Date(Date.UTC(calendarYear, calendarIndex - 1, 1)).getUTCDay()
+    : 0;
+  const calendarLength = visibleMonth
+    ? new Date(Date.UTC(calendarYear, calendarIndex, 0)).getUTCDate()
+    : 0;
+  const fullStudioDate = (value: string) =>
+    value
+      ? dateAt(value + "T12:00:00Z", "UTC", {
+          weekday: "short",
+          month: "short",
+          day: "numeric",
+          year: "numeric",
+        })
+      : "Choose a date";
   const booker = (
-    <section className="booking-card">
+    <section
+      className={
+        "booking-card " +
+        (step === 1 || changing ? "calendar-mode" : "details-mode")
+      }
+    >
       <div className="card-heading">
         <span className="step-label">
           {changing
@@ -278,134 +315,221 @@ function App() {
       </div>
       {step === 1 || changing ? (
         <>
-          <div className="session-options">
-            {config?.services.map((s) => (
-              <button
-                key={s.id}
-                disabled={changing}
-                className={"session " + (serviceId === s.id ? "selected" : "")}
-                onClick={() => {
-                  setService(s.id);
-                  setSlot(null);
-                  setError("");
-                }}
-              >
-                <span className="session-indicator" />
-                <div>
+          <aside className="session-summary">
+            <p className="calendar-eyebrow">Book a session</p>
+            {changing ? <h2>Session summary</h2> : <h1>Session summary</h1>}
+            <p className="session-description">
+              Choose a session type and length.
+            </p>
+            <div className="session-options" aria-label="Session types">
+              {config?.services.map((s) => (
+                <button
+                  key={s.id}
+                  disabled={changing || busy}
+                  aria-pressed={serviceId === s.id}
+                  className={
+                    "session " + (serviceId === s.id ? "selected" : "")
+                  }
+                  onClick={() => {
+                    setService(s.id);
+                    setSlot(null);
+                    setError("");
+                  }}
+                >
+                  {serviceId === s.id ? (
+                    <RadioButtonIcon size={22} aria-hidden="true" />
+                  ) : (
+                    <CircleIcon size={22} aria-hidden="true" />
+                  )}
                   <strong>{s.name}</strong>
                   <small>{s.duration} min</small>
-                </div>
-                <span className="session-arrow">↗</span>
-              </button>
-            ))}
-          </div>
-          <div className="time-heading">
-            <div>
-              <h2>Find a time that feels right.</h2>
-              <p>Sessions are shown in your selected time zone.</p>
-            </div>
-            <span className="calendar-symbol">▦</span>
-          </div>
-          <label className="zone-label">
-            Your time zone
-            <select
-              aria-label="Your time zone"
-              value={zone}
-              onChange={(e) => setZone(e.target.value)}
-            >
-              {zones.map((z) => (
-                <option key={z} value={z}>
-                  {z.replaceAll("_", " ")}
-                </option>
+                </button>
               ))}
-            </select>
-          </label>
-          <div className="date-select">
-            <label>
-              Studio date
+            </div>
+            <label className="zone-label">
+              Time zone
               <select
-                aria-label="Studio date"
-                value={date}
-                onChange={(e) => {
-                  setDate(e.target.value);
-                  setSlot(null);
-                }}
+                aria-label="Your time zone"
+                value={zone}
+                disabled={busy}
+                onChange={(e) => setZone(e.target.value)}
               >
-                {availableDays.map((d) => (
-                  <option value={d.date} key={d.date}>
-                    {dateAt(
-                      d.date + "T12:00:00-05:00",
-                      config?.policy.zone ?? "America/New_York",
-                      { weekday: "short", month: "short", day: "numeric" },
-                    )}
+                {zones.map((z) => (
+                  <option key={z} value={z}>
+                    {z.replaceAll("_", " ")}
                   </option>
                 ))}
               </select>
             </label>
-            <span>
-              Studio schedule · New York
-              <br />
-              Morning & afternoon sessions
-            </span>
-          </div>
-          <div className="slots" aria-label="Available times">
-            {selectedDay?.slots.map((s) => (
-              <button
-                key={s.start}
-                aria-label={"Book " + timeAt(s.start, zone)}
-                className={slot?.start === s.start ? "selected" : ""}
-                onClick={() => setSlot(s)}
-              >
-                <span>{timeAt(s.start, zone)}</span>
-                <small>
-                  {dateAt(s.start, zone, { month: "short", day: "numeric" })}
-                </small>
-              </button>
-            ))}
-          </div>
-          {!selectedDay?.slots.length && (
-            <p className="empty">
-              No slots currently available. Try a different session or studio
-              date.
-            </p>
-          )}
-          <div className="selection-summary">
-            <span>
-              {slot
-                ? dateAt(slot.start, zone, {
-                    weekday: "short",
-                    month: "short",
-                    day: "numeric",
-                  }) +
-                  " · " +
-                  timeAt(slot.start, zone)
-                : "Choose an available time above"}
-            </span>
-            <strong>{service?.duration} minutes</strong>
-          </div>
-          <button
-            className="primary full"
-            disabled={!slot || busy}
-            onClick={() => (changing ? change("reschedule") : setStep(2))}
+            <dl className="session-recap">
+              <dt>Session</dt>
+              <dd>
+                {service?.name} · {service?.duration} min
+              </dd>
+              <dt>Studio date</dt>
+              <dd>{fullStudioDate(date)}</dd>
+              <dt>Time in your zone</dt>
+              <dd>
+                {slot
+                  ? `${timeAt(slot.start, zone)} (${zone.replaceAll("_", " ")})`
+                  : "Choose an available time"}
+              </dd>
+            </dl>
+          </aside>
+          <section className="date-calendar" aria-label="Booking calendar">
+            <p className="calendar-eyebrow">Select a date</p>
+            <div className="calendar-heading">
+              <h2>
+                {visibleMonth
+                  ? dateAt(visibleMonth + "-01T12:00:00Z", "UTC", {
+                      month: "long",
+                      year: "numeric",
+                    })
+                  : "Loading calendar…"}
+              </h2>
+              <div>
+                <button
+                  aria-label="Previous month"
+                  disabled={busy || monthPosition <= 0}
+                  onClick={() => setCalendarMonth(monthKeys[monthPosition - 1])}
+                >
+                  <CaretLeftIcon size={23} />
+                </button>
+                <button
+                  aria-label="Next month"
+                  disabled={
+                    busy ||
+                    monthPosition < 0 ||
+                    monthPosition >= monthKeys.length - 1
+                  }
+                  onClick={() => setCalendarMonth(monthKeys[monthPosition + 1])}
+                >
+                  <CaretRightIcon size={23} />
+                </button>
+              </div>
+            </div>
+            <div className="calendar-weekdays" aria-hidden="true">
+              {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((d) => (
+                <span key={d}>{d}</span>
+              ))}
+            </div>
+            <div className="calendar-days">
+              {Array.from({ length: calendarStart }, (_, i) => (
+                <span aria-hidden="true" key={"blank-" + i} />
+              ))}
+              {Array.from({ length: calendarLength }, (_, i) => {
+                const key = visibleMonth + "-" + String(i + 1).padStart(2, "0");
+                const available = !!days.find((d) => d.date === key)?.slots
+                  .length;
+                return (
+                  <button
+                    key={key}
+                    className={
+                      "calendar-day " + (date === key ? "selected" : "")
+                    }
+                    aria-label={"Choose date " + fullStudioDate(key)}
+                    aria-pressed={date === key}
+                    disabled={!available || busy}
+                    onClick={() => {
+                      setDate(key);
+                      setSlot(null);
+                    }}
+                  >
+                    {i + 1}
+                  </button>
+                );
+              })}
+            </div>
+            <div className="calendar-footer">
+              <p>
+                Dates follow the studio schedule in{" "}
+                {config?.policy.zone.replaceAll("_", " ") ?? "America/New York"}
+                . Unavailable dates cannot be selected.
+              </p>
+              <label>
+                Studio date
+                <select
+                  aria-label="Studio date"
+                  value={date}
+                  disabled={busy}
+                  onChange={(e) => {
+                    setDate(e.target.value);
+                    setCalendarMonth(e.target.value.slice(0, 7));
+                    setSlot(null);
+                  }}
+                >
+                  {availableDays.map((d) => (
+                    <option value={d.date} key={d.date}>
+                      {fullStudioDate(d.date)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
+          </section>
+          <section
+            className={
+              "time-selection " +
+              (zone !== config?.policy.zone ? "foreign-zone" : "")
+            }
+            aria-label="Choose a time"
           >
-            {changing ? "Confirm new time" : "Continue to your details"}{" "}
-            <span aria-hidden="true">→</span>
-          </button>
-          {changing && (
+            <p className="calendar-eyebrow">Available times</p>
+            <h2>
+              {zone !== config?.policy.zone ? "Studio date · " : ""}
+              {fullStudioDate(date)}
+            </h2>
+            <p className="time-description">
+              Choose a start time for your {service?.duration}-minute session.
+            </p>
+            <div className="slots" aria-label="Available times">
+              {selectedDay?.slots.map((t) => (
+                <button
+                  key={t.start}
+                  disabled={busy}
+                  aria-label={"Book " + timeAt(t.start, zone)}
+                  aria-pressed={slot?.start === t.start}
+                  className={slot?.start === t.start ? "selected" : ""}
+                  onClick={() => setSlot(t)}
+                >
+                  <span>{timeAt(t.start, zone)}</span>
+                  <small>
+                    {dateAt(t.start, zone, { month: "short", day: "numeric" })}
+                  </small>
+                </button>
+              ))}
+            </div>
+            {!selectedDay?.slots.length && (
+              <p className="empty">
+                No slots currently available. Try a different session or studio
+                date.
+              </p>
+            )}
+            <p className="time-note">
+              <ClockIcon size={19} aria-hidden="true" />
+              {config?.policy.buffer}-minute studio buffer between sessions.
+              Slots are rechecked when you confirm.
+            </p>
             <button
-              className="text-button full"
-              onClick={() => {
-                setChanging(false);
-                setSlot(null);
-              }}
+              className="primary full"
+              disabled={!slot || busy}
+              onClick={() => (changing ? change("reschedule") : setStep(2))}
             >
-              Keep my current appointment
+              {changing ? "Confirm new time" : "Continue to your details"}
+              <ArrowRightIcon size={22} aria-hidden="true" />
             </button>
-          )}
-          <p className="card-footnote">
-            {config?.policy.buffer}-minute studio buffer between sessions. Slots
-            are rechecked when you confirm.
-          </p>
+            {changing && (
+              <button
+                className="text-button full"
+                onClick={() => {
+                  setChanging(false);
+                  setSlot(null);
+                }}
+              >
+                Keep my current appointment
+              </button>
+            )}
+          </section>
         </>
       ) : (
         <>
@@ -471,7 +595,7 @@ function App() {
               />
             </label>
             <div className="email-boundary">
-              <span>✉</span>
+              <EnvelopeSimpleIcon size={20} aria-hidden="true" />
               <p>
                 In this reference, confirmation emails go only to the bundled
                 local test inbox. No external recipient is contacted.
@@ -504,7 +628,7 @@ function App() {
       </div>
       <header>
         <a className="brand" href="/">
-          <span className="brand-mark">◒</span>SlotHarbor
+          SlotHarbor
         </a>
         <nav aria-label="Main navigation">
           <button
@@ -527,7 +651,7 @@ function App() {
                 refreshStaff().catch((e) => setError(e.message));
             }}
           >
-            Studio desk <span aria-hidden="true">↗</span>
+            Studio desk <ArrowRightIcon size={18} aria-hidden="true" />
           </button>
         </nav>
       </header>
@@ -550,71 +674,15 @@ function App() {
             </button>
           </div>
         )}
-        {view === "booking" && (
-          <div className="booking-layout">
-            <section className="intro">
-              <p className="eyebrow">
-                REFERENCE STUDIO / CONVERSATIONS WITH PURPOSE
-              </p>
-              <h1>
-                Make room
-                <br />
-                for a good
-                <br />
-                <em>conversation.</em>
-              </h1>
-              <p className="intro-copy">
-                A clear question. A little shared thinking. A useful next step.
-                Choose a session and find a time that works for you.
-              </p>
-              <div className="host">
-                <span className="host-avatar">
-                  S<span>◒</span>
-                </span>
-                <div>
-                  <strong>Your studio host</strong>
-                  <p>Reference studio · New York</p>
-                </div>
-                <span className="host-badge">DEMO</span>
-              </div>
-              <div className="intro-facts">
-                <div>
-                  <span>◷</span>
-                  <p>
-                    30–60 minute sessions
-                    <small>A focused space for your questions</small>
-                  </p>
-                </div>
-                <div>
-                  <span>◎</span>
-                  <p>
-                    Your time zone, clearly shown
-                    <small>Exact times saved as UTC instants</small>
-                  </p>
-                </div>
-                <div>
-                  <span aria-hidden="true">↗</span>
-                  <p>
-                    Plans change. Your booking can too.
-                    <small>Private link to reschedule or cancel</small>
-                  </p>
-                </div>
-              </div>
-              <div className="intro-note">
-                <span className="note-spark">✳</span>
-                <p>
-                  Good scheduling should leave you thinking about the
-                  conversation, not the calendar.
-                </p>
-              </div>
-            </section>
-            {booker}
-          </div>
-        )}
+        {view === "booking" && <div className="booking-layout">{booker}</div>}
         {view === "manage" && managed && !changing && (
           <section className="confirmation">
             <span className={"confirmation-icon " + managed.booking.status}>
-              {managed.booking.status === "cancelled" ? "×" : "✓"}
+              {managed.booking.status === "cancelled" ? (
+                <XCircleIcon size={40} aria-hidden="true" />
+              ) : (
+                <CheckCircleIcon size={40} aria-hidden="true" />
+              )}
             </span>
             <p className="eyebrow">
               {managed.booking.status === "cancelled"
@@ -633,7 +701,7 @@ function App() {
             </p>
             <div className="booking-receipt">
               <div className="receipt-service">
-                <span>◷</span>
+                <ClockIcon size={24} aria-hidden="true" />
                 <div>
                   <h2>
                     {
@@ -759,7 +827,7 @@ function App() {
             )}
             <div className="delivery-status">
               <div>
-                <span>✉</span>
+                <EnvelopeSimpleIcon size={20} aria-hidden="true" />
                 <div>
                   <h3>Local confirmation evidence</h3>
                   <p>
@@ -950,7 +1018,7 @@ function App() {
                           key={m.id}
                           onClick={() => setSelectedMail(m.id)}
                         >
-                          <span>✉</span>
+                          <EnvelopeSimpleIcon size={20} aria-hidden="true" />
                           <div>
                             <strong>{m.subject}</strong>
                             <small>{m.recipients.join(", ")}</small>
@@ -1027,7 +1095,7 @@ function App() {
       </main>
       <footer>
         <a className="brand" href="/">
-          <span className="brand-mark">◒</span>SlotHarbor
+          SlotHarbor
         </a>
         <p>A clear time. A thoughtful conversation.</p>
         <a

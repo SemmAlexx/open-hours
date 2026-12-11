@@ -14,7 +14,7 @@
   "screens": [
     [
       "docs/images/booking.png",
-      "Choose a time"
+      "Studio calendar"
     ],
     [
       "docs/images/confirmed.png",
@@ -36,7 +36,7 @@
   "video": "docs/walkthrough.webm",
   "guide": "docs/HANDOVER.md",
   "verification": "docs/ACCEPTANCE.md",
-  "checks": "18 native/domain checks and 17 browser/HTTP scenarios",
+  "checks": "18 native/domain checks and 18 browser/HTTP scenarios",
   "flow": [
     "Choose a session, IANA display zone and an available server-generated time.",
     "Reserve using synthetic contact details and inspect the actual local email receipt.",
@@ -46,5 +46,6 @@
   "boundary": "Synthetic studio; SMTP stays in a local capture process. No real appointment, external mail, payments, video meetings or calendar-provider sync. Calendar files are snapshots.",
   "state": "After stopping the stack, keep .artifacts/runtime together with its generated keys and local SQLite data. Booking management links and captured messages are private.",
   "access": "The generated studio access code is in .artifacts/runtime/staff-access.txt. Guest management links are bearer capabilities; keep them private.",
-  "version": "1.0.0"
+  "version": "1.1.0",
+  "videoHistoricalVersion": "1.0.0"
 }

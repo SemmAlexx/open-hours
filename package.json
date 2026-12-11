@@ -1,6 +1,6 @@
 {
   "name": "slotharbor",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -20,6 +20,7 @@
   },
   "dependencies": {
     "@js-temporal/polyfill": "0.5.1",
+    "@phosphor-icons/react": "2.1.10",
     "nodemailer": "10.6.6",
     "react": "19.3.1",
     "react-dom": "19.3.1",
@@ -30,9 +31,9 @@
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.3.1",
+    "ical.js": "2.2.1",
     "typescript": "5.9.3",
-    "vite": "8.4.2",
-    "ical.js": "2.2.1"
+    "vite": "8.4.2"
   },
   "engines": {
     "node": ">=26.7.0",

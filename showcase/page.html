@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="{{SUMMARY}}" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>SlotHarbor {{VERSION}} · The studio calendar</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="site.js" defer></script>
+  </head>
+  <body>
+    <div class="reference">
+      Original portfolio product · Synthetic studio · Local SMTP
+    </div>
+    <header>
+      <a class="brand" href="#top">SlotHarbor</a>
+      <nav aria-label="Product">
+        <a href="#calendar">Choose a time</a><a href="#plans">Plans change</a
+        ><a href="#run">Run locally</a><a href="{{REPO}}">Source ↗</a>
+      </nav>
+    </header>
+    <main id="top">
+      <section class="welcome">
+        <p class="eyebrow">Studio Calendar / {{VERSION}}</p>
+        <h1>A clear time.<br />A thoughtful conversation.</h1>
+        <p>
+          Choose a session, find a genuinely available time, and keep control of
+          the appointment. The server checks the schedule again when the booking
+          is confirmed.
+        </p>
+        <a class="primary" href="{{RELEASE}}">Download the local studio ↗</a>
+      </section>
+      <section id="calendar" class="calendar">
+        <div class="workflow-line">
+          <span>01 / Choose a session</span
+          ><span>02 / Select a date & time</span
+          ><span>03 / Confirm the reservation</span>
+        </div>
+        <img
+          src="{{SCREEN_0}}"
+          alt="Actual SlotHarbor studio calendar: session choices, March 2027 availability and selected New York time"
+        />
+        <p class="caption">
+          Actual 1.1 application capture · Fixed synthetic test clock is shown
+          in the interface
+        </p>
+      </section>
+      <section class="time-story">
+        <p class="eyebrow">A date, a zone, an instant</p>
+        <h2>The schedule stays precise.</h2>
+        <div>
+          <p>
+            The calendar follows studio dates. Times are displayed in the
+            selected IANA time zone, with the local date shown when using
+            another zone. Daylight-saving gaps and repeated wall times are
+            handled by the original scheduling policy.
+          </p>
+          <p>
+            Service duration, working windows, lead time, booking horizon and
+            the 15-minute studio buffer determine availability. An atomic
+            reservation prevents two independent requests from taking the same
+            interval.
+          </p>
+        </div>
+      </section>
+      <section id="plans" class="plans">
+        <div class="section-title">
+          <p class="eyebrow">Keep control after confirmation</p>
+          <h2>Reserved. Rescheduled. Recorded.</h2>
+          <p>
+            The private management link opens the actual saved record. A change
+            receives a new version; the previous time is released only after the
+            new one is confirmed.
+          </p>
+        </div>
+        <div class="receipts">
+          <figure>
+            <img
+              src="{{SCREEN_1}}"
+              alt="Actual confirmed synthetic booking and accepted local SMTP receipt"
+              loading="lazy"
+            />
+            <figcaption>Confirmed / Local receipt</figcaption>
+          </figure>
+          <figure>
+            <img
+              src="{{SCREEN_2}}"
+              alt="Actual versioned booking after rescheduling to a different day"
+              loading="lazy"
+            />
+            <figcaption>Rescheduled / New record version</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="studio">
+        <div>
+          <p class="eyebrow">The private studio desk</p>
+          <h2>The ledger, with its delivery evidence.</h2>
+          <p>
+            The actual local workspace lists appointments, cancellation state
+            and captured SMTP messages. Guest management links and the generated
+            studio access code remain private.
+          </p>
+          <p>
+            A cancelled appointment stays in the history. Local mail delivery is
+            independent of the reservation state and can retry after a failure.
+          </p>
+          <a href="{{REPO}}/blob/main/docs/ACCEPTANCE.md"
+            >Read the real verification ↗</a
+          >
+        </div>
+        <img
+          src="{{SCREEN_3}}"
+          alt="Actual studio ledger with one cancelled synthetic appointment and three local SMTP message entries"
+          loading="lazy"
+        />
+      </section>
+      <details class="mobile">
+        <summary>Open the actual mobile calendar capture</summary>
+        <img
+          src="{{SCREEN_4}}"
+          alt="Actual SlotHarbor session, calendar and time selection stacked for a narrow phone screen"
+          loading="lazy"
+        />
+      </details>
+      <section id="run" class="run">
+        <p class="eyebrow">Your machine, the complete workflow</p>
+        <h2>Open your own local studio.</h2>
+        <p class="requirements">
+          {{STACK}} · Node.js 26.7+ and npm 11+. Download and extract the source
+          release or clone the repository, then open a terminal in that project
+          folder.
+        </p>
+        <pre><code id="install-command">node scripts/product.mjs check
+node scripts/product.mjs install
+node scripts/product.mjs start</code></pre>
+        <button id="copy-command" type="button">Copy commands</button>
+        <p id="copy-status" role="status"></p>
+        <p class="fine">
+          Open {{LOCAL_URL}}. The launcher starts the original app and separate
+          local SMTP inbox. Ctrl-C stops the owned stack.
+        </p>
+        <a href="{{REPO}}/blob/main/docs/USER_GUIDE.md"
+          >User guide and recovery notes ↗</a
+        >
+      </section>
+      <details class="historical">
+        <summary>Earlier workflow video · version 1.0 interface</summary>
+        <p>
+          The video records the real earlier interface. Current calendar and
+          receipt captures above show version 1.1.
+        </p>
+        <video
+          controls
+          preload="none"
+          aria-label="Historical SlotHarbor 1.0 workflow"
+        >
+          <source src="{{VIDEO}}" type="video/webm" />
+        </video>
+      </details>
+      <section class="boundary">
+        <p>{{BOUNDARY}}</p>
+        <p>
+          This public page presents actual captures. Run the full backend
+          locally. Self-initiated portfolio work developed with AI assistance;
+          all people and example appointments are synthetic. Customer contracts,
+          revenue and independent certification are not claimed.
+        </p>
+      </section>
+    </main>
+    <footer>
+      <a class="brand" href="#top">SlotHarbor</a
+      ><span>Studio Calendar {{VERSION}}</span
+      ><a href="{{REPO}}/blob/main/LICENSE">MIT application license</a
+      ><a href="{{REPO}}/blob/main/THIRD_PARTY_NOTICES.md">Attribution</a
+      ><a href="{{REPO}}/blob/main/SECURITY.md">Security boundary</a>
+    </footer>
+  </body>
+</html>
